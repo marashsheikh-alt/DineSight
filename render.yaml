@@ -1,0 +1,33 @@
+services:
+  # Python Chatbot Service
+  - type: web
+    name: dinesight-chatbot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 chatbot.py
+    envVars:
+      - key: PORT
+        value: 5001
+      - key: GOOGLE_GEMINI_API_KEY
+        sync: false
+      - key: FLASK_DEBUG
+        value: false
+    healthCheckPath: /health
+
+  # Node.js Backend Service
+  - type: web
+    name: dinesight-backend
+    runtime: node
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: CHATBOT_API_URL
+        fromService:
+          name: dinesight-chatbot
+          type: web
+          property: host
+        # This will be set automatically to: http://dinesight-chatbot:5001/chat
+        # For external access, you'll need to use the public URL
+    healthCheckPath: /health

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "609455406895",
+    "project_id": "dinesight-131be",
+    "storage_bucket": "dinesight-131be.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:609455406895:android:a7057bb24a22d1e9916bda",
+        "android_client_info": {
+          "package_name": "com.dinesight.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD0hj_DNasITdlClMa2ypvf2fEQJTskn60"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

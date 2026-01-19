@@ -1,0 +1,57 @@
+{
+  "cli": {
+    "version": ">= 5.0.0"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleDebug"
+      },
+      "ios": {
+        "simulator": true
+      },
+      "env": {
+        "EXPO_PUBLIC_BACKEND_API_URL": "https://dinesight-backend-production.up.railway.app",
+        "EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY": "pk_test_cmVuZXdlZC1yYXB0b3ItMjMuY2xlcmsuYWNjb3VudHMuZGV2JA",
+        "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY": "AIzaSyqLf-wcbi0EdIPYe2FdebL7toGkTG06eov",
+        "EXPO_PUBLIC_GOOGLE_GEMINI_API_KEY": "AIzaSyAFT8f4ct6lh4UUczyp7sucU82hWy6Sx6I"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "ios": {
+        "simulator": false
+      },
+      "env": {
+        "EXPO_PUBLIC_BACKEND_API_URL": "https://dinesight-backend-production.up.railway.app",
+        "EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY": "pk_test_cmVuZXdlZC1yYXB0b3ItMjMuY2xlcmsuYWNjb3VudHMuZGV2JA",
+        "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY": "AIzaSyqLf-wcbi0EdIPYe2FdebL7toGkTG06eov",
+        "EXPO_PUBLIC_GOOGLE_GEMINI_API_KEY": "AIzaSyAFT8f4ct6lh4UUczyp7sucU82hWy6Sx6I"
+      }
+    },
+    "production": {
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleRelease"
+      },
+      "ios": {
+        "simulator": false
+      },
+      "env": {
+        "EXPO_PUBLIC_BACKEND_API_URL": "https://dinesight-backend-production.up.railway.app",
+        "EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY": "pk_test_cmVuZXdlZC1yYXB0b3ItMjMuY2xlcmsuYWNjb3VudHMuZGV2JA",
+        "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY": "AIzaSyqLf-wcbi0EdIPYe2FdebL7toGkTG06eov",
+        "EXPO_PUBLIC_GOOGLE_GEMINI_API_KEY": "AIzaSyAFT8f4ct6lh4UUczyp7sucU82hWy6Sx6I"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}

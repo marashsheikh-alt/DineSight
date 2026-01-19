@@ -1,0 +1,99 @@
+{
+  "expo": {
+    "name": "dinesight",
+    "slug": "dinesight",
+    "owner": "maaziqbal631",
+    "scheme": "dinesight",
+    "version": "1.0.1",
+    "sdkVersion": "54.0.0",
+    "extra": {
+      "eas": {
+        "projectId": "a4ebb37b-334f-4768-b32d-42264cee3b6f"
+      },
+      "router": {}
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "useLegacyPackaging": true,
+            "enableBundleCompression": true
+          }
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow access to your photos to share restaurant images",
+          "cameraPermission": "Allow access to your camera to take food photos",
+          "exif": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "sounds": []
+        }
+      ],
+      "expo-head",
+      "expo-font",
+      "expo-web-browser",
+      "expo-build-properties"
+    ],
+    "newArchEnabled": true,
+    "orientation": "portrait",
+    "icon": "./assets/restonboardlogo.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "config": {
+        "googleMapsApiKey": "AIzaSyqLf-wcbi0EdIPYe2FdebL7toGkTG06eov"
+      },
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Allow access to photos to share food experiences",
+        "NSCameraUsageDescription": "Allow camera access to take food photos",
+        "NSPhotoLibraryAddUsageDescription": "Allow saving food photos to gallery",
+        "NSUserNotificationsUsageDescription": "We use notifications to inform you about new custom meal requests",
+        "UIUserInterfaceStyle": "Light",
+        "UIBackgroundModes": [
+          "remote-notification"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.dinesight.app",
+      "googleServicesFile": "./google-services.json",
+      "userInterfaceStyle": "light",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyqLf-wcbi0EdIPYe2FdebL7toGkTG06eov"
+        }
+      },
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/restonboardlogo.png",
+        "backgroundColor": "#ffffff"
+      },
+      "permissions": [
+        "android.permission.NOTIFICATIONS",
+        "android.permission.VIBRATE",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

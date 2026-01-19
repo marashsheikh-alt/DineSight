@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users collection - allow read/write for now (you can restrict later)
+    match /users/{userId} {
+      allow read, write: if true;
+      
+      // User notifications subcollection
+      match /notifications/{notificationId} {
+        allow read, write: if true;
+      }
+    }
+    
+    // Restaurants collection
+    match /restaurants/{restaurantId} {
+      allow read, write: if true;
+    }
+    
+    // Posts collection
+    match /posts/{postId} {
+      allow read, write: if true;
+    }
+    
+    // Custom requests collection
+    match /customRequests/{requestId} {
+      allow read, write: if true;
+    }
+    
+    // Menus collection (with subcollections)
+    match /menus/{menuId} {
+      allow read, write: if true;
+      
+      // Categories subcollection
+      match /categories/{categoryId} {
+        allow read, write: if true;
+        
+        // Items subcollection
+        match /items/{itemId} {
+          allow read, write: if true;
+        }
+      }
+    }
+    
+    // Default deny all other collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
